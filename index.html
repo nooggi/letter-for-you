@@ -1,173 +1,693 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gửi Khánh Thy</title>
-<meta name="claude:search" content="Trang nhắn gửi nền hồng bằng tiếng Việt gửi Khánh Thy: một thông báo mở đầu, sau đó cuộn để đọc từng đoạn, có trái tim bay và liên kết nghe nhạc.">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f9c5d5">
+<title>Gửi Khánh Thy ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#f9c5d5;scroll-behavior:smooth}
-*{box-sizing:inherit}
-body{margin:0;background:#f9c5d5;color:#5a1831;font:400 17px/1.9 "Be Vietnam Pro",sans-serif}
-section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:48px 24px}
-p{max-width:34em;margin:0}
-.bao{background:#fff8fa;border-radius:22px;padding:24px;max-width:400px;text-align:center;box-shadow:0 14px 34px #a8204f55;animation:xuong 1s ease-out}
-.bao b{display:block;font:600 36px/1.35 "Dancing Script",cursive;margin-bottom:8px}
-@keyframes xuong{from{transform:translateY(-60vh);opacity:0}}
-a{display:inline-block;font-weight:600;text-decoration:none;border-radius:99px;padding:8px 22px;background:#a8204f;color:#fff}
-.lon{font:600 30px/1.7 "Dancing Script",cursive;text-align:center}
-.doan{opacity:0;transform:translateY(24px);transition:.9s}
-.doan.hien{opacity:1;transform:none}
-.tim{position:fixed;bottom:-40px;pointer-events:none;color:#d6336c;animation:bay 7s linear forwards}
-@keyframes bay{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.bao{animation:none}.doan{opacity:1;transform:none;transition:none}.tim{display:none}}
-.music-player {
-  text-align: center;
-  margin-top: 15px;
+:root {
+  --pink: #f9c5d5;
+  --deep: #a8204f;
+  --text: #5a1831;
+  --cream: #fff8fa;
 }
 
-#musicToggle {
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--pink);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 20% 15%, #ffe8ef 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 75%, #f6a9c1 0%, transparent 50%),
+    linear-gradient(150deg, #fce0e8, #f9c5d5, #f7b5ca);
+  color: var(--text);
+  font: 400 16px/1.9 "Be Vietnam Pro", sans-serif;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 65px 24px;
+  position: relative;
+}
+
+p {
+  max-width: 34em;
+  margin: 0;
+}
+
+/* Background stars */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .4;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
+    radial-gradient(2px 2px at 70% 20%, white 50%, transparent),
+    radial-gradient(2px 2px at 40% 80%, white 50%, transparent),
+    radial-gradient(2px 2px at 90% 60%, white 50%, transparent),
+    radial-gradient(3px 3px at 15% 75%, white 50%, transparent);
+  background-size: 180px 180px;
+  animation: sparkle 5s ease-in-out infinite alternate;
+}
+
+section > * {
+  z-index: 1;
+}
+
+@keyframes sparkle {
+  from { opacity: .2; }
+  to { opacity: .65; }
+}
+
+/* Opening envelope */
+
+
+.opening {
+  text-align: center;
+  overflow: hidden;
+}
+
+.opening-caption {
+  font-family: "Dancing Script", cursive;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #a8204f;
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 10;
+}
+
+.envelope-scene {
+  width: min(340px, 85vw);
+  height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  margin-top: 5px;
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 190px;
+  background: #f5e3d7;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px #a8204f35;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Lá thư bên trong */
+
+.letter-paper {
+  position: absolute;
+  width: 85%;
+  height: 155px;
+  left: 7.5%;
+  bottom: 10px;
+  background: #fffdf9;
+  border-radius: 5px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #a8204f;
+  box-shadow: 0 3px 12px #00000012;
+  transition: transform 1.1s ease;
+}
+
+.letter-paper span {
+  font: 600 21px "Dancing Script", cursive;
+}
+
+.letter-paper strong {
+  font: 700 30px "Dancing Script", cursive;
+}
+
+.letter-paper small {
+  font-size: 10px;
+  color: #9c6578;
+}
+
+/* Mặt sau phong bì */
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #edcbbb;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+/* Mặt trước phong bì */
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #f7e6dc;
+  clip-path: polygon(0 100%, 0 0, 50% 62%, 100% 0, 100% 100%);
+}
+
+/* Nắp phong bì */
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #e9c4b8;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top center;
+  transition: transform .9s ease;
+  z-index: 5;
+}
+
+/* Con dấu */
+
+.envelope-seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #a8204f;
+  color: #fff0f4;
+  font-size: 23px;
+  box-shadow: 0 3px 10px #a8204f50;
+  transition: opacity .3s ease;
+}
+
+/* Hiệu ứng mở thư */
+
+.envelope-scene.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-scene.opened .envelope-seal {
+  opacity: 0;
+}
+
+.envelope-scene.opened .letter-paper {
+  transform: translateY(-125px);
+  transition-delay: .35s;
+  z-index: 4;
+}
+
+/* Hiệu ứng phong bì */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.open-button {
   border: none;
   border-radius: 99px;
-  padding: 12px 24px;
   background: #a8204f;
   color: white;
+  padding: 13px 30px;
   font: 600 15px "Be Vietnam Pro", sans-serif;
+  box-shadow: 0 7px 20px #a8204f40;
   cursor: pointer;
-  box-shadow: 0 5px 15px #a8204f44;
+  transition: .3s;
 }
 
-#songName {
-  font-size: 12px;
-  margin-top: 8px;
-  color: #8d3152;
+.open-button:hover {
+  transform: translateY(-3px);
 }
-#youtube-player {
-  margin: 12px auto 0;
-  width: 240px;
-  height: 200px;
-  overflow: hidden;
-  border-radius: 12px;
+
+.open-button:disabled {
+  opacity: .7;
+  cursor: default;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: .7;
+}
+
+
+/* Love counter */
+
+.counter {
+  background: #fff8fae8;
+  border: 1px solid #ffffffa0;
+  border-radius: 24px;
+  padding: 25px 30px;
+  width: min(360px, 90vw);
+  text-align: center;
+  box-shadow: 0 12px 35px #a8204f20;
+}
+
+.counter h2 {
+  font: 600 27px "Dancing Script", cursive;
+  color: var(--deep);
+  margin: 0;
+}
+
+.counter-number {
+  font-size: 43px;
+  font-weight: 600;
+  color: var(--deep);
+  line-height: 1.5;
+}
+
+.counter small {
+  font-size: 12px;
+  opacity: .75;
+}
+
+/* Letter */
+
+.doan {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.doan.hien {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter {
+  background: #fff8fae8;
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px #a8204f20;
+  max-width: 650px;
+  width: 100%;
+}
+
+.anh-doc {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #a8204f40;
+  margin-top: 20px;
+  transition: transform .5s ease;
+}
+
+.anh-doc:hover {
+  transform: scale(1.025);
+}
+
+/* Floating hearts */
+
+.tim {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  color: #d6336c;
+  z-index: 10;
+  animation: bay 8s linear forwards;
+}
+
+@keyframes bay {
+  to {
+    transform: translateY(-115vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* Final screen */
+
+.final {
+  text-align: center;
+  background: radial-gradient(ellipse at center, #ffe7ef66, transparent 70%);
+}
+
+.final-title {
+  font: 700 clamp(38px, 9vw, 58px)/1.5 "Dancing Script", cursive;
+  color: var(--deep);
+}
+
+.final-heart {
+  font-size: 55px;
+  animation: heartbeat 1.3s infinite;
+  color: #d6336c;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+.final-note {
+  font: 600 25px/1.7 "Dancing Script", cursive;
+  max-width: 400px;
+}
+
+/* Music indicator */
+
+.music-status {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 20;
+  background: #fff8fae8;
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  box-shadow: 0 4px 15px #a8204f25;
+  color: var(--deep);
+}
+
+.music-status.playing span {
+  display: inline-block;
+  animation: musicBeat .8s infinite alternate;
+}
+
+@keyframes musicBeat {
+  to { transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .doan {
+    opacity: 1;
+    transform: none;
+  }
+
+  .tim {
+    display: none;
+  }
+}
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .opening {
+    min-height: 100svh;
+    padding: 55px 18px 35px;
+    box-sizing: border-box;
+    justify-content: flex-start;
+  }
+
+  .opening-caption {
+    font-size: 30px;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 20;
+  }
+
+  .envelope-scene {
+    width: 100%;
+    max-width: 320px;
+    transform: scale(0.9);
+    transform-origin: top center;
+  }
+
+  .open-button {
+    min-height: 48px;
+    padding: 12px 28px;
+    margin-top: 15px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
 }
 </style>
 </head>
+
 <body>
+
+<!-- Opening -->
+<section class="opening" id="home">
+
+  <p class="opening-caption">A LITTLE LETTER FOR YOU ♡</p>
+
+  <div class="envelope-scene" id="envelopeScene">
+
+    <div class="envelope">
+
+      <!-- Lá thư bên trong -->
+      <div class="letter-paper">
+        <span>Gửi em,</span>
+        <strong>Khánh Thy ♡</strong>
+        <small>Anh có đôi điều muốn nói...</small>
+      </div>
+
+      <!-- Thân phong bì -->
+      <div class="envelope-back"></div>
+
+      <div class="envelope-front"></div>
+
+      <!-- Nắp phong bì -->
+      <div class="envelope-flap"></div>
+
+      <!-- Con dấu trái tim -->
+      <div class="envelope-seal">♥</div>
+
+    </div>
+
+  </div>
+
+  <button class="open-button" id="openLetter">
+    Mở lá thư ♡
+  </button>
+
+  <p class="hint">Một món quà nhỏ dành riêng cho em</p>
+
+</section>
+
+<!-- Paragraph 1 -->
+<section id="mot">
+  <div class="letter doan">
+    <p>Thy à, vào đêm 30 sáng 31/12 là ngày anh nhắn em những lời đầu tiên. Rồi ngày 18/01/2023 là ngày đầu tiên anh với em chính thức gọi nhau 2 từ “người yêu”. Anh biết trong thời gian mình yêu nhau anh vẫn chưa làm tròn bổn phận một người bạn trai tốt với em và nhiều lần làm em khóc, tổn thương, tủi thân. Nhiều lần vì sự trẻ con của chính bản thân mình mà gạt em đi ra xa. Đỉnh điểm là anh đã lựa chọn đi nước ngoài để phát triển bản thân và để em ở lại.</p>
+  </div>
+  <img src="images/01.jpeg" class="anh-doc doan" alt="Kỷ niệm 1">
+</section>
+
+<!-- Paragraph 2 -->
 <section>
-  <div class="bao" role="status"><b>Nguyễn Khánh Thy,</b><p>anh có đôi điều muốn nói với em</p></div>
-  <a href="#mot">Xem thêm ↓</a>
-  <div class="music-player">
-  <button id="musicToggle">▶ Bắt đầu đọc thư cùng âm nhạc</button>
-  <p id="songName">♫ Hẹn em dưới pháo hoa – Ân Ngờ</p>
-  <div id="youtube-player"></div>
+  <div class="letter doan">
+    <p>Anh không muốn lấy gì để ngụy biện, đôi khi cuộc sống như trước khiến anh tự ti vì không thể kiếm được nhiều tiền để có thể đủ để khiến em hạnh phúc nên anh chọn cách rời đi. Nhiều lúc cũng chỉ vì muốn em hạnh phúc, không muốn nhìn thấy em khóc nhưng mà anh đã nhận ra là anh đã quá ích kỉ khi mà chỉ suy nghĩ một mình. Em là một người rất tốt, giàu lòng vị tha, quay lại với anh nhiều lần mặc dù anh không xứng có được sự tốt bụng đó từ em. Khoảng thời gian ở bên cạnh em là lúc anh hạnh phúc nhất, khi đi anh mới nhận ra được điều đó. Bây giờ sau khi cố gắng làm hài lòng người khác quá nhiều anh cũng nhận ra rằng hạnh phúc của bản thân mình quan trọng đến nhường nào, đặc biệt khi có em</p>
+  </div>
+  <img src="images/02.jpeg" class="anh-doc doan" alt="Kỷ niệm 2">
+</section>
+
+<!-- Paragraph 3 -->
+<section>
+  <div class="letter doan">
+    <p>Thời điểm này anh gặp rất nhiều vấn đề với môi trường mới, học hành không tiến triển, cuộc sống khó có thể thích nghi. Nhưng mà anh vẫn gặp lại được ánh sáng của chính mình, đó chính là em. Anh rất trân trọng điều đó, cảm ơn em đã là một bờ vai để cho anh tựa vào ở thời điểm khó khăn này. Em đã giúp anh rất rất nhiều. Dù xa nhau đã lâu nhưng mà anh vẫn chưa thể nào quên được hình bóng của em cùng với những kỷ niệm mà bấy lâu nay chúng ta ở với nhau. Bây giờ tuy đã muộn màng, em cũng đã có một cuộc sống tốt đẹp của riêng mình. Anh cũng sẽ cố gắng đi tiếp trên con đường của mình đã chọn, mặc dù có thành công hay không</p>
+  </div>
+  <img src="images/03.jpg" class="anh-doc doan" alt="Kỷ niệm 3">
+</section>
+
+<!-- Paragraph 4 -->
+<section>
+  <div class="letter doan">
+    <p>Thy à, Cảm ơn em đã đồng hành cùng với anh trong khoảng thời gian vừa qua. Nếu có thể anh muốn mình cùng nhau làm lại từ đầu, từ đêm 30/12 sáng 31/12 khi anh bắt đầu nhắn tin, được tỏ tình lại với em thêm 1 lần nữa như ngày 18/1 năm nào, được cùng nhau đi ăn Ramen, nướng giấy bạc, lẩu giữa trời đông Hà Nội. Và quan trọng là được nói câu yêu em thêm nhiều lần nữa và nghe em nói yêu anh mỗi ngày.</p>
+  </div>
+  <img src="images/04.jpeg" class="anh-doc doan" alt="Kỷ niệm 4">
+</section>
+
+<!-- Final -->
+<section class="final" id="cuoi">
+  <div class="final-heart doan">♥</div>
+
+  <h2 class="final-title doan">Anh yêu em nhiều lắm.</h2>
+
+  <p class="final-note doan">
+    Anh luôn luôn mong em được hạnh phúc.
+  </p>
+
+  <p class="doan" style="font-size:13px; margin-top:20px">
+    Dù thời gian có trôi qua, anh vẫn trân trọng những gì chúng ta từng có.
+  </p>
+
+  <div class="doan" style="margin-top:20px">
+    <p style="font:600 22px 'Dancing Script'">
+      Một lá thư nhỏ, dành riêng cho em ♡
+    </p>
+  </div>
+</section>
+
+<!-- Music -->
+<audio id="backgroundMusic" preload="auto"></audio>
+
+<div class="music-status" id="musicStatus">
+  ♫ Nhạc đang chờ...
 </div>
-</section>
 
-
-<section id="mot"><p class="doan">Thy à, vào đêm 30 sáng 31/12 là ngày anh nhắn em những lời đầu tiên. Rồi ngày 18/01/2023 là ngày đầu tiên anh với em chính thức gọi nhau 2 từ “người yêu”. Anh biết trong thời gian mình yêu nhau anh vẫn chưa làm tròn bổn phận một người bạn trai tốt với em và nhiều lần làm em khóc, tổn thương, tủi thân. Nhiều lần vì sự trẻ con của chính bản thân mình mà gạt em đi ra xa. Đỉnh điểm là anh đã lựa chọn đi nước ngoài để phát triển bản thân và để em ở lại.</p></section>
-
-<section><p class="doan">Anh không muốn lấy gì để ngụy biện, đôi khi cuộc sống như trước khiến anh tự ti vì không thể kiếm được nhiều tiền để có thể đủ để khiến em hạnh phúc nên anh chọn cách rời đi. Nhiều lúc cũng chỉ vì muốn em hạnh phúc, không muốn nhìn thấy em khóc nhưng mà anh đã nhận ra là anh đã quá ích kỉ khi mà chỉ suy nghĩ một mình. Em là một người rất tốt, giàu lòng vị tha, quay lại với anh nhiều lần mặc dù anh không xứng có được sự tốt bụng đó từ em. Khoảng thời gian ở bên cạnh em là lúc anh hạnh phúc nhất, khi đi anh mới nhận ra được điều đó. Bây giờ sau khi cố gắng làm hài lòng người khác quá nhiều anh cũng nhận ra rằng hạnh phúc của bản thân mình quan trọng đến nhường nào, đặc biệt khi có em</p></section>
-
-<section><p class="doan">Thời điểm này anh gặp rất nhiều vấn đề với môi trường mới, học hành không tiến triển, cuộc sống khó có thể thích nghi. Nhưng mà anh vẫn gặp lại được ánh sáng của chính mình, đó chính là em. Anh rất trân trọng điều đó, cảm ơn em đã là một bờ vai để cho anh tựa vào ở thời điểm khó khăn này. Em đã giúp anh rất rất nhiều. Dù xa nhau đã lâu nhưng mà anh vẫn chưa thể nào quên được hình bóng của em cùng với những kỷ niệm mà bấy lâu nay chúng ta ở với nhau. Bây giờ tuy đã muộn màng, em cũng đã có một cuộc sống tốt đẹp của riêng mình. Anh cũng sẽ cố gắng đi tiếp trên con đường của mình đã chọn, mặc dù có thành công hay không</p></section>
-
-<section id="cuoi">
-  <p class="doan">Thy à, Cảm ơn em đã đồng hành cùng với anh trong khoảng thời gian vừa qua. Nếu có thể anh muốn mình cùng nhau làm lại từ đầu, từ đêm 30/12 sáng 31/12 khi anh bắt đầu nhắn tin, được tỏ tình lại với em thêm 1 lần nữa như ngày 18/1 năm nào, được cùng nhau đi ăn Ramen, nướng giấy bạc, lẩu giữa trời đông Hà Nội. Và quan trọng là được nói câu yêu em thêm nhiều lần nữa và nghe em nói yêu anh mỗi ngày.</p>
-  <p class="doan lon">Anh yêu em nhiều lắm. Anh luôn luôn mong em được hạnh phúc</p>
-</section>
 <script>
-function tim(n){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='tim';h.textContent='♥';h.style.cssText=`left:${Math.random()*95}vw;font-size:${14+Math.random()*24}px;animation-delay:${Math.random()*2}s`;h.onanimationend=()=>h.remove();document.body.append(h)}}
-const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('hien');o.unobserve(e.target);tim(e.target.classList.contains('lon')?35:5)}),{threshold:.15});
-document.querySelectorAll('.doan').forEach(p=>o.observe(p));
-// YouTube Playlist
+
+const openButton = document.getElementById("openLetter");
+const envelopeScene = document.getElementById("envelopeScene");
+
+openButton.addEventListener("click", () => {
+
+  // Không cho nhấn nhiều lần
+  if (envelopeScene.classList.contains("opened")) return;
+
+  // Mở phong bì
+  envelopeScene.classList.add("opened");
+  openButton.disabled = true;
+  openButton.textContent = "Đang mở thư... ♡";
+
+  // Sau khi mở thư, chuyển sang nội dung
+  setTimeout(() => {
+    document.getElementById("mot").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 1700);
+
+});
+
+/* Music playlist */
+
 const songs = [
-  {
-    id: "1qu1rIBM63M",
-    name: "Hẹn em dưới pháo hoa – Ân Ngờ"
-  },
-  {
-    id: "xCAA7F4e0UA",
-    name: "Đắm say trong tình yêu – dangrangto"
-  }
+  "music/03.mp3",
+  "music/01.mp3",
+  "music/02.mp3"
 ];
 
 let currentSong = 0;
-let player;
-let playerReady = false;
+const music = document.getElementById("backgroundMusic");
+const musicStatus = document.getElementById("musicStatus");
 
-const musicButton = document.getElementById("musicToggle");
-const songTitle = document.getElementById("songName");
+music.volume = 0.25;
 
-// Load YouTube API
-const tag = document.createElement("script");
-tag.src = "https://www.youtube.com/iframe_api";
-document.head.appendChild(tag);
+function playSong(index) {
+  currentSong = index;
+  music.src = songs[currentSong];
 
-// Initialize player
-window.onYouTubeIframeAPIReady = function () {
-  player = new YT.Player("youtube-player", {
-    height: "200",
-    width: "240",
-    videoId: songs[0].id,
-    playerVars: {
-      playsinline: 1,
-      controls: 1,
-      rel: 0
-    },
-    events: {
-      onReady: function () {
-        playerReady = true;
-      },
+  music.play().then(() => {
+    musicStatus.innerHTML = "<span>♫</span> Đang phát nhạc";
+    musicStatus.classList.add("playing");
+  }).catch(() => {
+    musicStatus.textContent = "♫ Nhạc đang chờ tương tác";
+  });
+}
 
-      onStateChange: function (event) {
-        // Video ended
-        if (event.data === YT.PlayerState.ENDED) {
-          if (currentSong < songs.length - 1) {
-            currentSong++;
-            playCurrentSong();
-          } else {
-            musicButton.textContent = "▶ Nghe lại từ đầu";
-            songTitle.textContent = "Đã phát hết playlist ♡";
-          }
-        }
+// Tự chuyển bài và lặp playlist
+music.addEventListener("ended", () => {
+  currentSong = (currentSong + 1) % songs.length;
+  playSong(currentSong);
+});
 
-        // Playing
-        if (event.data === YT.PlayerState.PLAYING) {
-          musicButton.textContent = "Ⅱ Tạm dừng";
-        }
+// Thử phát ngay khi mở website
+window.addEventListener("load", () => {
+  playSong(0);
+});
 
-        // Paused
-        if (event.data === YT.PlayerState.PAUSED) {
-          musicButton.textContent = "▶ Tiếp tục";
-        }
+// Nếu trình duyệt chặn autoplay,
+// thử phát lại sau lần tương tác đầu tiên.
+function retryMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicStatus.innerHTML = "<span>♫</span> Đang phát nhạc";
+      musicStatus.classList.add("playing");
+    }).catch(() => {});
+  }
+
+  document.removeEventListener("click", retryMusic);
+  document.removeEventListener("touchstart", retryMusic);
+  document.removeEventListener("scroll", retryMusic);
+}
+
+document.addEventListener("click", retryMusic);
+document.addEventListener("touchstart", retryMusic);
+document.addEventListener("scroll", retryMusic, { passive: true });
+
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("hien");
+      observer.unobserve(entry.target);
+
+      if (entry.target.classList.contains("final-heart")) {
+        createHearts(20);
+      } else {
+        createHearts(3);
       }
     }
   });
-};
+}, {
+  threshold: 0.15
+});
 
-// Play selected song
-function playCurrentSong() {
-  songTitle.textContent = "♫ " + songs[currentSong].name;
-  player.loadVideoById(songs[currentSong].id);
+document.querySelectorAll(".doan").forEach(element => {
+  observer.observe(element);
+});
+
+/* Floating hearts */
+function createHearts(number) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  for (let i = 0; i < number; i++) {
+    const heart = document.createElement("span");
+
+    heart.className = "tim";
+    heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+
+    heart.style.left = Math.random() * 95 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    heart.style.animationDelay = Math.random() * 2 + "s";
+
+    heart.addEventListener("animationend", () => heart.remove());
+
+    document.body.appendChild(heart);
+  }
 }
 
-// Play / Pause button
-musicButton.addEventListener("click", function () {
-  if (!playerReady) return;
+/* Gentle background hearts */
 
-  const state = player.getPlayerState();
+setInterval(() => {
+  if (document.hidden) return;
+  createHearts(1);
+}, 1800);
 
-  if (state === YT.PlayerState.PLAYING) {
-    player.pauseVideo();
-  } else if (
-    state === YT.PlayerState.ENDED &&
-    currentSong === songs.length - 1
-  ) {
-    currentSong = 0;
-    playCurrentSong();
-  } else {
-    player.playVideo();
-  }
-});
 </script>
+
 </body>
 </html>
